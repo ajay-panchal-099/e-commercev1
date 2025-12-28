@@ -7,15 +7,14 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Relational-blue?logo=postgresql)](https://www.postgresql.org/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-NoSQL-green?logo=mongodb)](https://www.mongodb.com/)
 
-A production-ready, distributed event-driven e-commerce platform built with Spring Boot microservices. This project demonstrates modern architectural patterns like **Microservices**, **Event Souring**, **Caching**, and **Containerization**.
+A production-ready, distributed event-driven e-commerce platform built with Spring Boot microservices. This project demonstrates modern architectural patterns like **Microservices**, **Event Souring**, and **Containerization**.
 
 ## ✨ Features
 
 - **Distributed Architecture**: Each service is independently deployable and scalable.
 - **Event-Driven Communication**: Real-time asynchronous communication using Apache Kafka.
 - **Robust Authentication**: Secure identity management with JWT and Spring Security.
-- **Scalable Databases**: Hybrid approach using PostgreSQL for relational data and MongoDB for product catalogs.
-- **Caching**: High-performance caching with Redis for product data.
+- **Scalable Databases**: Hybrid approach using SQL for relational data and MongoDB for product catalogs.
 - **Comprehensive Monitoring**: Full-stack observability with Prometheus and Grafana.
 - **Cloud Ready**: Fully orchestrated using Docker Compose and Kubernetes manifests.
 
