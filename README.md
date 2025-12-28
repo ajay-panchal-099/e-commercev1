@@ -6,7 +6,7 @@
 [![Kafka](https://img.shields.io/badge/Apache%20Kafka-Distributed-black?logo=apachekafka)](https://kafka.apache.org/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-blue?logo=docker)](https://www.docker.com/)
 
-A production-ready, distributed event-driven e-commerce platform built with Spring Boot microservices and a React frontend. This project demonstrates modern architectural patterns like **Microservices**, **Event Souring**, **Caching**, and **Containerization**.
+A production-ready, distributed event-driven e-commerce platform built with Spring Boot microservices. This project demonstrates modern architectural patterns like **Microservices**, **Event Souring**, **Caching**, and **Containerization**.
 
 ## ✨ Features
 
@@ -27,34 +27,39 @@ A production-ready, distributed event-driven e-commerce platform built with Spri
 | **Order Service** | Transaction Management, Kafka Producer | Spring Boot, PostgreSQL, Kafka | `8083` |
 | **Payment Service** | Payment Simulation, Kafka Consumer | Spring Boot, Kafka | `8084` |
 | **Notification Service** | Event-based Alerts, Email Simulation | Spring Boot, Kafka | `8085` |
-| **Frontend** | Responsive UI/UX | React, Vite, TailwindCSS | `5173` |
 
-## 🚀 Getting Started
+## Infrastructure
+
+- **Kafka & Zookeeper**: Event Streaming
+- **Redis**: Caching
+- **Postgres**: Relational DB (Auth, Order)
+- **MongoDB**: NoSQL DB (Product)
+- **Prometheus & Grafana**: Observability (Ports 9090, 3000)
+
+## Getting Started
 
 ### Prerequisites
+- Java 17
+- Docker & Docker Compose
+- Node.js & npm
 
-- **Java 17** or higher
-- **Docker & Docker Compose**
-- **Node.js** (v16+) & **npm**
-
-### 1. Spin up Infrastructure
-
-Start the backing services (Databases, Kafka, Redis, Monitoring) using Docker Compose:
+### 1. Start Infrastructure
+Run the following command to start all backing services (DBs, Kafka, Redis, Monitoring):
 
 ```bash
 cd infra
-docker compose up -d
+docker-compose up -d
 ```
 
-### 2. Run the Backend
+### 2. Build and Run Microservices
 
-You can run each microservice using Maven or your favorite IDE.
+You can run each service via your IDE or using Maven.
 
 ```bash
-# Build the entire project
+# Build all
 mvn clean install
 
-# Launch services from the root (in separate terminals)
+# Run Services (in separate terminals)
 java -jar backend/auth-service/target/auth-service-0.0.1-SNAPSHOT.jar
 java -jar backend/product-service/target/product-service-0.0.1-SNAPSHOT.jar
 java -jar backend/order-service/target/order-service-0.0.1-SNAPSHOT.jar
@@ -62,7 +67,7 @@ java -jar backend/payment-service/target/payment-service-0.0.1-SNAPSHOT.jar
 java -jar backend/notification-service/target/notification-service-0.0.1-SNAPSHOT.jar
 ```
 
-### 3. Launch the Frontend
+### 3. Run Frontend
 
 ```bash
 cd frontend
@@ -70,24 +75,25 @@ npm install
 npm run dev
 ```
 
-## 📊 Observability
+### 4. Verification
 
-- **Grafana**: http://localhost:3000 (Default: `admin/admin`)
-- **Prometheus**: http://localhost:9090
-- **Swagger UI**:
-  - Auth: `http://localhost:8081/swagger-ui/index.html`
-  - Product: `http://localhost:8082/swagger-ui/index.html`
-  - Order: `http://localhost:8083/swagger-ui/index.html`
+1.  **Login/Register**: Create an account on the frontend.
+2.  **Admin**: Add products via `/admin`.
+3.  **Shop**: Add items to cart and checkout.
+4.  **Observe**: Check logs for "Order Placed", "Payment Processed", "Email Sent".
+5.  **Grafana**: Visit `http://localhost:3000` (admin/admin) to view metrics.
 
-## ☸️ Kubernetes
+## API Documentation
+Swagger UI for each service:
+- Auth: http://localhost:8081/swagger-ui/index.html
+- Product: http://localhost:8082/swagger-ui/index.html
+- Order: http://localhost:8083/swagger-ui/index.html
 
-Deployment manifests are located in `infra/k8s/`.
+## Kubernetes Deployment
+Manifests are available in `infra/k8s/`.
 
 ```bash
 kubectl apply -f infra/k8s/infra.yaml
 kubectl apply -f infra/k8s/services.yaml
 ```
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+*Note: Ensure you build and load docker images into your K8s cluster (e.g., Kind/Minikube) before applying.*
